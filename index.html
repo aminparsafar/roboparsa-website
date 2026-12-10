@@ -3,83 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101916">
-  <meta name="description" content="با بازوی رباتیک آموزشی RP-01 از ROBO PARSA آشنا شوید. کنترل مفصل‌ها، ضبط حرکت و آشنایی عملی با رباتیک.">
-  <link rel="canonical" href="https://roboparsa.ir/">
-  <title>ROBO PARSA | بازوی رباتیک آموزشی RP-01</title>
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="ROBO PARSA سازنده بازوی رباتیک آموزشی RP-01. تصاویر واقعی محصول، مشخصات فنی، کنترل مفصل‌ها و راهنمای شروع کار را ببینید.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="ROBO PARSA">
+  <meta property="og:title" content="ROBO PARSA | بازوی رباتیک آموزشی RP-01">
+  <meta property="og:description" content="بازوی رباتیک آموزشی با کنترل مفصل‌ها، ضبط و اجرای حرکت.">
+  <meta property="og:image" content="https://aminparsafar.github.io/roboparsa-website/assets/rp-01-1200.webp">
+  <meta property="og:url" content="https://aminparsafar.github.io/roboparsa-website/">
+  <link rel="canonical" href="https://aminparsafar.github.io/roboparsa-website/">
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <link rel="preload" href="assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+  <title>ROBO PARSA | بازوی رباتیک آموزشی RP-01</title>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
-  <header class="shell header">
-    <a href="./" class="brand" dir="ltr"><i aria-hidden="true"></i> ROBO<span>PARSA</span></a>
-    <nav aria-label="منوی اصلی">
-      <a href="#features">امکانات</a>
-      <a href="#specs">مشخصات</a>
-      <a href="#faq">پرسش‌ها</a>
-    </nav>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><img src="assets/logo.webp" alt="ROBO PARSA" width="440" height="197"></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>منو</button>
+      <nav id="primary-nav" aria-label="منوی اصلی">
+        <a href="#features">امکانات</a><a href="#gallery">گالری</a><a href="#video">ویدیو</a><a href="#specs">مشخصات فنی</a><a href="#support">آموزش و پشتیبانی</a>
+      </nav>
+    </div>
   </header>
   <main id="main">
     <section class="shell hero" aria-labelledby="hero-title">
-      <div>
-        <p class="model" dir="ltr">RP-01 / ROBO PARSA</p>
-        <h1 id="hero-title">بازوی رباتیک<br><em>برای یادگیری عملی</em></h1>
-        <p class="intro">با RP‑01 حرکت هر مفصل را جداگانه کنترل کنید، یک توالی حرکت بسازید و آن را دوباره اجرا کنید.</p>
-        <a class="button" href="#specs">مشخصات RP‑01 <span aria-hidden="true">↙</span></a>
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> اولین محصول <bdi>ROBO PARSA</bdi></p>
+        <h1 id="hero-title" dir="ltr">ROBO <em>PARSA</em></h1>
+        <p class="subtitle">بازوی رباتیک آموزشی <bdi>RP-01</bdi></p>
+        <p class="intro">حرکت مفصل‌ها را جداگانه کنترل کنید و با ضبط و اجرای یک توالی حرکت، رباتیک را عملی یاد بگیرید.</p>
+        <div class="actions"><a class="button primary" href="#features">امکانات محصول <span aria-hidden="true">↙</span></a><a class="button" href="#gallery">دیدن تصاویر</a></div>
       </div>
-      <figure class="blueprint">
-        <svg viewBox="0 0 480 380" role="img" aria-labelledby="arm-title">
-          <title id="arm-title">شماتیک بازوی رباتیک با پایه، دو بازو، مچ و گیره</title>
-          <g fill="none" stroke="#719384" stroke-width="1" stroke-dasharray="4 6">
-            <path d="M92 311h312M122 346V108m115 228V58m139 267V86M79 109h327M79 237h327"/>
-            <circle cx="238" cy="111" r="52"/>
-          </g>
-          <g stroke="#a9f4b9" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path stroke-width="2" d="M74 332h154v-20l-22-17H97l-23 17zM74 312h154M108 295v-35h85v35"/>
-            <path stroke-width="22" d="M150 258l87-147 111 42"/>
-            <path stroke="#203930" stroke-width="15" d="M150 258l87-147 111 42"/>
-            <path stroke-width="4" d="M349 151l26 38v23m-17 0h34m-34 0v22l8 9m26-31v22l-8 9"/>
-            <g fill="#183029" stroke-width="3">
-              <circle cx="150" cy="258" r="21"/>
-              <circle cx="237" cy="111" r="20"/>
-              <circle cx="348" cy="153" r="13"/>
-            </g>
-            <g fill="#a9f4b9" stroke="none">
-              <circle cx="150" cy="258" r="5"/>
-              <circle cx="237" cy="111" r="5"/>
-              <circle cx="348" cy="153" r="4"/>
-            </g>
-          </g>
-        </svg>
-        <figcaption>نمای شماتیک بازو</figcaption>
+      <figure class="hero-photo">
+        <img src="assets/rp-01-640.webp" srcset="assets/rp-01-640.webp 640w, assets/rp-01-1200.webp 1200w" sizes="(max-width: 760px) 94vw, 52vw" alt="بازوی رباتیک فیروزه‌ای RP-01 با گیره زرد و پایه ROBO PARSA" width="1200" height="1200" fetchpriority="high">
+        <figcaption><bdi>RP-01</bdi><span>نمای کامل بازو</span></figcaption>
       </figure>
+      <dl class="quick-specs">
+        <div><dt>کنترلر</dt><dd><bdi>ESP</bdi></dd></div>
+        <div><dt>درایور</dt><dd><bdi>PCA9685</bdi></dd></div>
+        <div><dt>محرک‌ها</dt><dd>۶ سروو</dd></div>
+        <div><dt>کنترل حرکت</dt><dd>ضبط و بازپخش</dd></div>
+      </dl>
     </section>
-    <section class="shell section" id="features">
-      <h2>با RP‑01 چه کارهایی می‌شود انجام داد؟</h2>
+    <section id="features" class="shell section">
+      <h2>از گیره تا پایه</h2>
       <div class="cards">
-        <article><h3>کنترل مفصل‌ها</h3><p>زاویهٔ مفصل‌ها را جداگانه تنظیم کنید و حرکت گیره و مچ را در کنار حرکت شانه بررسی کنید.</p></article>
-        <article><h3>ضبط و اجرای حرکت</h3><p>چند موقعیت را در یک توالی ثبت کنید و حرکت ذخیره‌شده را دوباره اجرا کنید.</p></article>
-        <article><h3>آشنایی با ساختار بازو</h3><p>ساختار قابل بازکردن بازو به شما امکان می‌دهد چیدمان قطعات و اتصال مفصل‌ها را از نزدیک بررسی کنید.</p></article>
+        <article><img src="assets/grip.webp" alt="نمای نزدیک گیره دنده‌ای زرد" width="363" height="361" loading="lazy"><div><h3>گیره قابل کنترل</h3><p>باز و بسته شدن گیره را در کنار حرکت مفصل‌ها تمرین کنید.</p></div></article>
+        <article><img src="assets/wrist.webp" alt="مچ بازو با سروو و سیم‌های قابل مشاهده" width="263" height="264" loading="lazy"><div><h3>کنترل مستقل مفصل‌ها</h3><p>زاویه هر مفصل را جداگانه تنظیم کنید و موقعیت‌ها را برای بازپخش یک توالی حرکت ثبت کنید.</p></div></article>
+        <article><img src="assets/base.webp" alt="پایه فیروزه‌ای و اتصال شانه بازوی RP-01" width="440" height="348" loading="lazy"><div><h3>ساختار قابل بازکردن</h3><p>چیدمان قطعات و اتصال مفصل‌ها را از نزدیک بررسی کنید.</p></div></article>
       </div>
     </section>
-    <section class="shell section details" id="specs">
-      <div><h2>مشخصات فنی RP‑01</h2><p>کنترل بازو با برد ESP و درایور سروو PCA9685 انجام می‌شود.</p></div>
-      <dl>
+    <section id="gallery" class="shell section">
+      <h2>گالری <bdi>RP-01</bdi></h2>
+      <div class="gallery">
+        <a href="assets/rp-01-1200.webp" data-gallery><img src="assets/rp-01-640.webp" alt="نمای کامل بازو" width="640" height="640" loading="lazy"><span>نمای کامل <b aria-hidden="true">↗</b></span></a>
+        <a href="assets/grip.webp" data-gallery><img src="assets/grip.webp" alt="نمای نزدیک گیره" width="363" height="361" loading="lazy"><span>گیره <b aria-hidden="true">↗</b></span></a>
+        <a href="assets/wrist.webp" data-gallery><img src="assets/wrist.webp" alt="نمای نزدیک مفصل مچ" width="263" height="264" loading="lazy"><span>مچ <b aria-hidden="true">↗</b></span></a>
+        <a href="assets/base.webp" data-gallery><img src="assets/base.webp" alt="نمای نزدیک پایه بازو" width="440" height="348" loading="lazy"><span>پایه <b aria-hidden="true">↗</b></span></a>
+      </div>
+    </section>
+    <section id="video" class="shell section">
+      <div class="video-panel">
+        <div><h2>مرور ویدیویی محصول</h2><p>نمای کامل بازو، گیره، مچ و پایه را در این ویدیوی کوتاهِ ساخته‌شده از عکس محصول ببینید.</p><a class="button" href="#support">مطالعه راهنمای شروع</a></div>
+        <video controls playsinline preload="none" poster="assets/rp-01-640.webp" width="640" height="480" aria-label="مرور تصویری بازوی RP-01">
+          <source src="assets/rp-01-overview.mp4" type="video/mp4">
+          <a href="assets/rp-01-overview.mp4">دانلود ویدیو</a>
+        </video>
+      </div>
+    </section>
+    <section id="specs" class="shell section split">
+      <div><h2>مشخصات فنی</h2><p>کنترل بازو با برد ESP و درایور سروو PCA9685 انجام می‌شود.</p></div>
+      <dl class="spec-list">
         <div><dt>کنترلر</dt><dd><bdi>ESP</bdi></dd></div>
         <div><dt>درایور سروو</dt><dd><bdi>PCA9685</bdi></dd></div>
         <div><dt>سرووهای بازو</dt><dd>۳ عدد <bdi>MG996R</bdi> و ۳ عدد <bdi>MG90S</bdi></dd></div>
-        <div><dt>قابلیت نرم‌افزاری</dt><dd>کنترل مفصل‌ها، بازگشت به HOME و ضبط حرکت</dd></div>
+        <div><dt>امکانات نرم‌افزاری</dt><dd>کنترل مفصل‌ها، <bdi>HOME</bdi>، ضبط و بازپخش حرکت</dd></div>
       </dl>
     </section>
-    <section class="shell section details" id="faq">
-      <h2>پرسش‌های متداول</h2>
-      <div>
-        <details><summary>RP‑01 برای چه کسانی مناسب است؟</summary><p>برای علاقه‌مندان به یادگیری عملی رباتیک. کودکان و نوجوانان می‌توانند با نظارت بزرگسال از آن استفاده کنند.</p></details>
-        <details><summary>آیا محصول دفترچهٔ راهنما دارد؟</summary><p>بله. دفترچهٔ محصول مراحل راه‌اندازی و کار با کنترل بازو را توضیح می‌دهد.</p></details>
-        <details><summary>پیش از زدن HOME چه کاری انجام دهم؟</summary><p>بازو را در حالت ایستاده قرار دهید و فضای حرکت آن را خالی کنید. سپس دکمهٔ HOME را بزنید.</p></details>
+    <section id="support" class="shell section split">
+      <div><h2>آموزش و پشتیبانی</h2><p>راهنمای شروع کار، کنترل بازو و بررسی خطاهای رایج.</p><a class="button primary" href="assets/rp-01-guide.txt" download>دانلود راهنمای شروع ↓</a></div>
+      <div class="faq" id="faq">
+        <details><summary>پیش از زدن HOME چه کاری انجام دهم؟</summary><p>بازو را روی سطح ثابت در حالت ایستاده قرار دهید. فضای حرکت مفصل‌ها و گیره را خالی کنید و سپس دکمه HOME را بزنید.</p></details>
+        <details><summary>چطور اولین حرکت را تمرین کنم؟</summary><p>بعد از HOME، با تغییر کوچک زاویه یک مفصل شروع کنید. وقتی با جهت حرکت آشنا شدید، موقعیت‌ها را در حالت ضبط ثبت و توالی را بازپخش کنید.</p></details>
+        <details><summary>اگر بازو در طول حرکت گیر کرد چه کنم؟</summary><p>حرکت را متوقف و برق را قطع کنید. مسیر حرکت و اتصال‌ها را بررسی کنید. به مفصل یا گیره فشار وارد نکنید.</p></details>
+        <details><summary>RP-01 برای چه کسانی مناسب است؟</summary><p>برای علاقه‌مندان به یادگیری عملی رباتیک. استفاده کودکان و نوجوانان باید با نظارت بزرگسال باشد.</p></details>
+        <details><summary>چطور مشکل سایت را گزارش کنم؟</summary><p><a href="https://github.com/aminparsafar/roboparsa-website/issues">صفحه گزارش مشکلات سایت در GitHub</a></p></details>
       </div>
     </section>
   </main>
-  <footer class="shell footer"><bdi>ROBO PARSA</bdi><bdi>roboparsa.ir</bdi><a href="#main">بازگشت به بالا ↑</a></footer>
+  <footer class="shell footer"><bdi>ROBO PARSA</bdi><a href="#main">بازگشت به بالا ↑</a></footer>
+  <dialog class="lightbox" aria-label="بزرگ‌نمایی تصویر">
+    <form method="dialog"><button class="close" aria-label="بستن تصویر">×</button></form>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <div class="lightbox-controls"><button type="button" data-step="-1">قبلی</button><button type="button" data-step="1">بعدی</button></div>
+  </dialog>
 </body>
 </html>
