@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aminparsafar.github.io/roboparsa-website/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/products/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/products/rp-01/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/learn/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/developers/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/lab/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/downloads/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/journal/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/about/</loc></url>
+  <url><loc>https://aminparsafar.github.io/roboparsa-website/support/</loc></url>
 </urlset>

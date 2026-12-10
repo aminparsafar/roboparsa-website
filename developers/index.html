@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مرکز توسعه‌دهندگان | ROBO PARSA</title><meta name="description" content="معماری کنترل، اصول کار ESP32 و PCA9685 و تمرین‌های برنامه‌نویسی و شبیه‌سازی برای دانشجویان و توسعه‌دهندگان."><meta name="theme-color" content="#111214">
+  <link rel="canonical" href="https://aminparsafar.github.io/roboparsa-website/developers/">
+  <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:site_name" content="ROBO PARSA">
+  <meta property="og:title" content="مرکز توسعه‌دهندگان | ROBO PARSA"><meta property="og:description" content="معماری کنترل، اصول کار ESP32 و PCA9685 و تمرین‌های برنامه‌نویسی و شبیه‌سازی برای دانشجویان و توسعه‌دهندگان.">
+  <meta property="og:url" content="https://aminparsafar.github.io/roboparsa-website/developers/"><meta property="og:image" content="https://aminparsafar.github.io/roboparsa-website/assets/rp-01-1200.webp">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "مرکز توسعه‌دهندگان", "description": "معماری کنترل، اصول کار ESP32 و PCA9685 و تمرین‌های برنامه‌نویسی و شبیه‌سازی برای دانشجویان و توسعه‌دهندگان.", "url": "https://aminparsafar.github.io/roboparsa-website/developers/", "inLanguage": "fa"}</script>
+  <link rel="icon" type="image/webp" href="../assets/logo.webp">
+  <link rel="preload" href="../assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css"><script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="header"><div class="shell header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.webp" alt="ROBO PARSA" width="440" height="197"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>منو</button>
+    <nav id="primary-nav" aria-label="منوی اصلی"><a href="../">خانه</a><a href="../products/">محصولات</a><a href="../learn/">آموزش</a><a href="../developers/" aria-current="page">توسعه‌دهندگان</a><a href="../lab/">آزمایشگاه</a><a href="../downloads/">دانلود</a><a href="../journal/">مجله</a><a href="../about/">درباره ما</a><a href="../support/">پشتیبانی</a></nav>
+  </div></header>
+  <main id="main"><div class="shell"><div class="page-intro"><h1>مرکز توسعه‌دهندگان</h1><p>معماری کنترل، اصول کار ESP32 و PCA9685 و تمرین‌های برنامه‌نویسی و شبیه‌سازی برای دانشجویان و توسعه‌دهندگان.</p></div><section class="section"><h2>مستندات فنی</h2><div class="cards"><article><div><h3>معماری سخت‌افزار</h3><p>در RP-01 مسیر کنترل از رابط وب به ESP32، سپس درایور PCA9685 و سرووها می‌رسد. <a href="../products/rp-01/#parts">تصاویر اجزای داخلی</a></p></div></article><article><div><h3>کنترلر ESP32</h3><p>لایهٔ دریافت فرمان را از محدودیت مفصل، صف حرکت و خروجی درایور جدا کنید. ابتدا منطق را بدون اتصال به سخت‌افزار آزمایش کنید.</p></div></article><article><div><h3>درایور PCA9685 و سرووها</h3><p>کنترلر مقادیر خروجی PWM را از طریق I²C به درایور می‌فرستد. عرض پالس، جهت و نقطهٔ صفر هر سروو باید برای همان قطعه و اتصال کالیبره شوند.</p></div></article><article><div><h3>شبکه و API</h3><p>وجود رابط تحت وب در دستگاه مشخص است. مشخصات عمومی API و نمونهٔ فراخوانی اختصاصی برای انتشار در دسترس نیست.</p></div></article><article><div><h3>فایل‌های شبیه‌سازی</h3><p><a href="../lab/#simulator">شبیه‌ساز مرورگر</a> در دسترس است. فایل‌های مهندسی پس از تأیید مدل و مقیاس به <a href="../downloads/">مرکز دانلود</a> اضافه می‌شوند.</p></div></article><article><div><h3>تاریخچهٔ نرم‌افزار دستگاه</h3><p>تاریخچهٔ تأییدشدهٔ میان‌افزار در دسترس نیست. <a href="https://github.com/aminparsafar/roboparsa-website/commits/main/">تاریخچهٔ تغییرات وب‌سایت</a> را در GitHub ببینید.</p></div></article></div></section><section class="section"><h2>نمونه‌کد آموزشی</h2><p>این نمونهٔ مستقل پایتون مسیر مفصل فرضی را روی رایانه محاسبه و چاپ می‌کند. اعداد ورودی صرفاً برای تمرین هستند.</p>
+<pre dir="ltr"><code>def interpolate(start, end, samples):
+    if samples &lt; 2:
+        raise ValueError("At least two samples required")
+    return [start + (end - start) * i / (samples - 1)
+            for i in range(samples)]
+
+for position in interpolate(10, 40, 7):
+    print(round(position, 1))</code></pre>
+<p>در مرحلهٔ بعد، محدودیت‌ها و واحدهای مدل را در شبیه‌ساز بررسی کنید. برای توسعهٔ سخت‌افزار، ابتدا قطعهٔ جدید را جدا از دستگاه بررسی کنید و سپس سازگاری مکانیکی و الکتریکی را بسنجید.</p></section></div></main>
+  <footer class="shell footer"><bdi>ROBO PARSA</bdi><nav aria-label="منوی پایین صفحه"><a href="../products/">محصولات</a><a href="../products/rp-01/">معرفی RP-01</a><a href="../learn/">آموزش</a><a href="../developers/">توسعه‌دهندگان</a><a href="../lab/">آزمایشگاه</a><a href="../downloads/">دانلود</a><a href="../journal/">مجله</a><a href="../about/">درباره ما</a><a href="../support/">پشتیبانی</a></nav><a href="#main">بازگشت به بالا ↑</a></footer>
+
+</body>
+</html>
