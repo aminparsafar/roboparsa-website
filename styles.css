@@ -131,3 +131,11 @@ details p { padding-inline-start: 16px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+
+.technical-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+.technical-gallery img { background: #101528; }
+.development-cards article { border-block-start: 2px solid var(--accent); }
+
+@media (max-width: 490px) {
+  .technical-gallery { grid-template-columns: 1fr; }
+}
