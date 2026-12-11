@@ -6,7 +6,7 @@ Static Persian site for GitHub Pages. Edit shared metadata, navigation and page 
 
 - GitHub Pages serves the files at the root of `main`.
 - Pre-expansion version: `backup/pre-multipage-3cd0134`.
-- For a custom domain, point DNS and set the custom domain in GitHub Pages first. Once verified, regenerate with `python3 scripts/build.py --url https://roboparsa.ir/`. Submit `https://roboparsa.ir/sitemap.xml` through the verified Search Console property. On the existing project URL, the sitemap is at `https://aminparsafar.github.io/roboparsa-website/sitemap.xml`. GitHub Pages project paths cannot serve a host-root robots file.
+- The production domain is `https://roboparsa.ir/`. Keep `CNAME` and the GitHub Pages custom domain setting in sync. The build reads the default hostname from `CNAME`. The Search Console sitemap URL is `https://roboparsa.ir/sitemap.xml`.
 - The web simulator operates entirely in the browser and has no hardware transport.
 
 ## Pending first-party materials

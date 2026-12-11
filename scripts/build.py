@@ -8,7 +8,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--model', help='Repository-relative path to the verified GLB model')
-parser.add_argument('--url', default='https://aminparsafar.github.io/roboparsa-website/')
+parser.add_argument('--url', default=f"https://{(root / 'CNAME').read_text().strip()}/")
 options = parser.parse_args()
 base = options.url.rstrip('/') + '/'
 if options.model:
