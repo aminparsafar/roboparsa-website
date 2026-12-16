@@ -102,3 +102,28 @@ if (heroGallery) {
   });
   showHeroImage(0);
 }
+
+
+// Touch swipe support for the homepage carousel; arrow buttons remain available.
+if (heroGallery) {
+  const swipeFrame = heroGallery.querySelector('.hero-gallery-frame');
+  let touchStartX = null;
+  swipeFrame.addEventListener('touchstart', event => {
+    if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  swipeFrame.addEventListener('touchend', event => {
+    if (touchStartX === null || !event.changedTouches.length) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 42) {
+      const rtlNext = delta < 0 ? 1 : -1;
+      showHeroImage(active + rtlNext);
+    }
+    touchStartX = null;
+  }, { passive: true });
+  swipeFrame.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showHeroImage(active + (event.key === 'ArrowLeft' ? 1 : -1));
+    }
+  });
+}
