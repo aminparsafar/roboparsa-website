@@ -2,7 +2,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true"></span> مدل <bdi>RP-01</bdi></p>
         <h1 id="hero-title" dir="ltr">ROBO <em>PARSA</em></h1>
-        <p class="subtitle">بازوی رباتیک آموزشی و توسعه‌پذیر</p>
+        <p class="subtitle">۶ درجه آزادی با کنترل تحت وب و <bdi dir="ltr">Wi-Fi</bdi></p>
         <p class="intro">با رابط تحت وب و اتصال Wi-Fi، مفصل‌ها را جداگانه کنترل کنید، حرکت‌ها را ضبط و بازپخش کنید و پروژه‌های رباتیک خود را روی پلتفرم ESP32 توسعه دهید.</p>
         <div class="actions"><a class="button primary" href="#features">امکانات محصول <span aria-hidden="true">↙</span></a><a class="button" href="#development">امکانات توسعه</a></div>
       </div>
@@ -13,7 +13,7 @@
       <dl class="quick-specs">
         <div><dt>کنترلر</dt><dd><bdi>ESP32</bdi></dd></div>
         <div><dt>درایور</dt><dd><bdi>PCA9685</bdi></dd></div>
-        <div><dt>حرکت بازو</dt><dd>۵ محور + گیره</dd></div>
+        <div><dt>حرکت بازو</dt><dd>۶ درجه آزادی</dd></div>
         <div><dt>کنترل حرکت</dt><dd>ضبط و بازپخش</dd></div>
       </dl>
     </section>
