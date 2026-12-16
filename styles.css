@@ -1,7 +1,8 @@
 @font-face {
-  font-family: Vazirmatn;
-  src: url("assets/vazirmatn.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "B Nazanin";
+  src: url("assets/b-nazanin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -19,7 +20,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.9 "B Nazanin", "B Nazanin+", "BNazanin", "Noto Naskh Arabic", Tahoma, serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.9 "B Nazanin", "B Nazanin+", "BNazanin", Tahoma, serif; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 button { font: inherit; cursor: pointer; }
