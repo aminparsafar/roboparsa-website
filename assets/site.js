@@ -116,14 +116,14 @@ if (heroGallery) {
     const delta = event.changedTouches[0].clientX - touchStartX;
     if (Math.abs(delta) > 42) {
       const rtlNext = delta < 0 ? 1 : -1;
-      showHeroImage(active + rtlNext);
+      heroGallery.querySelector('[data-hero-step="' + rtlNext + '"]').click();
     }
     touchStartX = null;
   }, { passive: true });
   swipeFrame.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      showHeroImage(active + (event.key === 'ArrowLeft' ? 1 : -1));
+      heroGallery.querySelector(event.key === 'ArrowLeft' ? '[data-hero-step="1"]' : '[data-hero-step="-1"]').click();
     }
   });
 }
