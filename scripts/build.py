@@ -64,7 +64,6 @@ def page(route, title, description, body, raw=False, schema='WebPage'):
   <title>{escape(heading)}</title><meta name="description" content="{escape(description)}"><meta name="theme-color" content="#111214">
   {seo}
   <link rel="icon" type="image/webp" href="@/assets/logo.webp">
-  <link rel="preload" href="@/assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="@/styles.css"><script src="@/assets/site.js" defer></script>
 </head>
 <body>
