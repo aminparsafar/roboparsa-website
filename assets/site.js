@@ -64,3 +64,41 @@ const legacySections = new Set(['features', 'gallery', 'video', 'specs', 'anatom
 if (brandLink && location.pathname === new URL(brandLink.href).pathname && legacySections.has(location.hash.slice(1))) {
   location.replace(new URL('products/rp-01/' + location.hash, brandLink.href));
 }
+
+
+// Homepage RP-01 image carousel: image 1 stays as the existing hero photo.
+const heroGallery = document.querySelector('.hero-gallery');
+if (heroGallery) {
+  const frame = heroGallery.querySelector('.hero-gallery-frame');
+  const mainImage = heroGallery.querySelector('.hero-gallery-main');
+  const caption = heroGallery.querySelector('[data-hero-caption]');
+  const counter = heroGallery.querySelector('[data-hero-counter]');
+  const titles = [
+    'نمای کامل بازو',
+    'نمای روبه‌رو',
+    'نمای جانبی',
+    'ورودی برق و درگاه USB-C',
+    'محدوده و درجات آزادی مفصل‌ها',
+    'نمای انفجاری قطعات',
+    'نقشه ابعاد دستگاه'
+  ];
+  const positions = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%'];
+  let active = 0;
+  const faDigits = value => String(value).replace(/\\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  function showHeroImage(next) {
+    active = (next + titles.length) % titles.length;
+    const isOriginal = active === 0;
+    mainImage.hidden = !isOriginal;
+    frame.classList.toggle('is-sprite', !isOriginal);
+    if (!isOriginal) frame.style.backgroundPosition = positions[active - 1];
+    mainImage.alt = 'تصویر ۱: نمای کامل بازوی رباتیک فیروزه‌ای RP-01 با گیره زرد و پایه ROBO PARSA';
+    frame.setAttribute('role', isOriginal ? 'presentation' : 'img');
+    frame.setAttribute('aria-label', isOriginal ? '' : 'تصویر ' + faDigits(active + 1) + ': ' + titles[active]);
+    caption.textContent = titles[active];
+    counter.textContent = faDigits(active + 1) + ' / ' + faDigits(titles.length);
+  }
+  heroGallery.querySelectorAll('[data-hero-step]').forEach(button => {
+    button.addEventListener('click', () => showHeroImage(active + Number(button.dataset.heroStep)));
+  });
+  showHeroImage(0);
+}
