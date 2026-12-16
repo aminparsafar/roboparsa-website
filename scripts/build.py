@@ -110,7 +110,7 @@ specs = section('مشخصات فنی', '''<table class="technical-table"><captio
 <tr><th scope="row">درایور سروو</th><td><bdi>PCA9685</bdi></td></tr>
 <tr><th scope="row">حرکت</th><td>پنج محور حرکتی و گیره</td></tr>
 <tr><th scope="row">ارتباط</th><td>رابط تحت وب روی <bdi>Wi-Fi</bdi></td></tr>
-<tr><th scope="row">کنترل حرکت</th><td>کنترل مفصل‌ها، <bdi>HOME</bdi>، ضبط و بازپخش</td></tr>
+<tr><th scope="row">کنترل حرکت</th><td>کنترل مفصل‌ها، <bdi>HOME</bdi>، ضبط و بازپخش</td></tr><tr><th scope="row">سرووها</th><td>۳ عدد MG996R، دو عدد SG92R و یک عدد MG90S (طبق دفترچه)</td></tr><tr><th scope="row">تغذیه معرفی‌شده</th><td>آداپتور DC، 6V 3A</td></tr><tr><th scope="row">ابعاد درج‌شده در دفترچه</th><td>ارتفاع ۵۳۲ و عرض ۳۶۰ میلی‌متر</td></tr>
 </tbody></table>''', 'specs')
 
 viewer = '<p>شماتیک بالا جهت حرکت مفصل‌ها را نشان می‌دهد. نمایش سه‌بعدی و ترسیم محدوده در مقیاس واقعی به مدل و اندازه‌گیری نسخهٔ دستگاه نیاز دارد.</p>'
