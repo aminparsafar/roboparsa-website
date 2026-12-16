@@ -22,7 +22,7 @@ source = (root / 'scripts/product-source.inc').read_text()
 routes = {
     '': 'خانه', 'products/': 'محصولات', 'products/rp-01/': 'معرفی RP-01',
     'learn/': 'آموزش', 'developers/': 'توسعه‌دهندگان', 'lab/': 'آزمایشگاه',
-    'downloads/': 'دانلود', 'journal/': 'مجله', 'about/': 'درباره ما', 'support/': 'پشتیبانی',
+    'downloads/': 'دانلود', 'journal/': 'مجله', 'manual/': 'دفترچه', 'about/': 'درباره ما', 'support/': 'پشتیبانی',
 }
 
 def link(path, label, style=''):
@@ -85,7 +85,7 @@ def page(route, title, description, body, raw=False, schema='WebPage'):
     output.write_text(document.replace('@/', up))
 
 hero = re.search(r'<section class="shell hero".*?</section>', source, re.S)[0]
-hero = hero.replace('assets/', '@/assets/').replace('#features', '@/products/rp-01/#features').replace('#development', '@/lab/')
+hero = hero.replace('assets/', '@/assets/').replace('#features', '@/products/rp-01/#features').replace('#development', '@/lab/').replace('<a class="button" href="#development">امکانات توسعه</a>', '<a class="button" href="#development">امکانات توسعه</a><a class="button primary" href="https://www.digikala.com/product/dkp-23511540/" target="_blank" rel="noopener noreferrer">خرید RP-01 از دیجی‌کالا ↗</a>')
 home_cards = [('محصولات', 'بازوی رباتیک آموزشی RP-01'), ('آموزش', 'از راه‌اندازی تا ضبط و بازپخش حرکت'), ('توسعه‌دهندگان', 'معماری کنترل و نمونه‌کد آموزشی'), ('آزمایشگاه', 'پروژه‌های رباتیک و شبیه‌ساز تعاملی'), ('دانلود', 'راهنمای شروع و فایل‌های آموزشی'), ('مجله', 'مقاله‌های کوتاه برای یادگیری عملی')]
 page('', 'ROBO PARSA | بازوی رباتیک آموزشی', 'با بازوی رباتیک RP-01، آموزش حرکت مفصل‌ها، ضبط و بازپخش و پروژه‌های توسعه رباتیک را تجربه کنید.', hero + '<div class="shell">' + section('محصول، آموزش و توسعه', cards([(link(path, title), desc) for (title, desc), path in zip(home_cards, ('products/', 'learn/', 'developers/', 'lab/', 'downloads/', 'journal/'))])) + '</div>', True, 'WebSite')
 
