@@ -45,7 +45,7 @@ def page(route, title, description, body, raw=False, schema='WebPage'):
     heading = title if not route else f'{title} | ROBO PARSA'
     nav = ''.join(f'<a href="@/{path}"' + (' aria-current="page"' if path == route else '') + f'>{label}</a>'
                   for path, label in routes.items() if path != 'products/rp-01/')
-    footer = ''.join(link(path, label) for path, label in routes.items() if path)
+    footer = ''.join(link(path, label) for path, label in routes.items() if path) + '<a href="https://t.me/roboparsa" target="_blank" rel="noopener noreferrer">تلگرام</a><a href="https://www.instagram.com/roboparsa/" target="_blank" rel="noopener noreferrer">اینستاگرام</a>'
     data = {'@context': 'https://schema.org', '@type': schema, 'name': title, 'description': description, 'url': url, 'inLanguage': 'fa'}
     if schema == 'Product':
         data.update(brand={'@type': 'Brand', 'name': 'ROBO PARSA'}, model='RP-01', image=base + 'assets/rp-01-1200.webp')
@@ -89,7 +89,7 @@ hero = hero.replace('assets/', '@/assets/').replace('#features', '@/products/rp-
 home_cards = [('محصولات', 'بازوی رباتیک آموزشی RP-01'), ('آموزش', 'از راه‌اندازی تا ضبط و بازپخش حرکت'), ('توسعه‌دهندگان', 'معماری کنترل و نمونه‌کد آموزشی'), ('آزمایشگاه', 'پروژه‌های رباتیک و شبیه‌ساز تعاملی'), ('دانلود', 'راهنمای شروع و فایل‌های آموزشی'), ('مجله', 'مقاله‌های کوتاه برای یادگیری عملی')]
 page('', 'ROBO PARSA | بازوی رباتیک آموزشی', 'با بازوی رباتیک RP-01، آموزش حرکت مفصل‌ها، ضبط و بازپخش و پروژه‌های توسعه رباتیک را تجربه کنید.', hero + '<div class="shell">' + section('محصول، آموزش و توسعه', cards([(link(path, title), desc) for (title, desc), path in zip(home_cards, ('products/', 'learn/', 'developers/', 'lab/', 'downloads/', 'journal/'))])) + '</div>', True, 'WebSite')
 
-catalog = '''<article class="catalog-card"><img src="@/assets/rp-01-640.webp" alt="بازوی فیروزه‌ای RP-01 با گیره زرد" width="640" height="640"><div><h2><bdi>RP-01</bdi></h2><p>بازوی آموزشی با کنترل تحت وب، پنج محور حرکتی، گیره و قابلیت ضبط و بازپخش حرکت.</p><a class="button primary" href="@/products/rp-01/">مشاهده محصول</a></div></article>'''
+catalog = '''<article class="catalog-card"><img src="@/assets/rp-01-640.webp" alt="بازوی فیروزه‌ای RP-01 با گیره زرد" width="640" height="640"><div><h2><bdi>RP-01</bdi></h2><p>بازوی آموزشی با کنترل تحت وب، پنج محور حرکتی، گیره و قابلیت ضبط و بازپخش حرکت.</p><a class="button primary" href="@/products/rp-01/">مشاهده محصول</a><a class="button" href="https://www.digikala.com/product/dkp-23511540/" target="_blank" rel="noopener noreferrer">خرید از دیجی‌کالا ↗</a></div></article>'''
 page('products/', 'محصولات', 'بازوهای رباتیک آموزشی و توسعه‌پذیر ROBO PARSA را بررسی کنید.', catalog, schema='CollectionPage')
 
 def old_section(id):
@@ -196,7 +196,7 @@ sim = '''<p id="sim-help">شبیه‌ساز آموزشی مرورگر. هیچ ف
 </div><script src="@/assets/simulator.js" defer></script>'''
 page('lab/', 'آزمایشگاه رباتیک', 'حرکت مفصل‌ها را در مرورگر تمرین کنید و پروژه‌های قابل توسعه با پایتون، ROS، بینایی ماشین و ابزارهای مهندسی را بررسی کنید.', section('شبیه‌ساز کنترل مفصل‌ها', sim, 'simulator') + section('پروژه‌های قابل توسعه', '<p>هر پروژه به پیاده‌سازی نرم‌افزاری و در صورت نیاز به ابزار یا قطعات تکمیلی نیاز دارد.</p>' + lab_cards), schema='CollectionPage')
 
-page('downloads/', 'مرکز دانلود', 'فایل‌های عمومی ROBO PARSA را بر اساس راهنمای کاربر، مستندات توسعه و رسانه پیدا کنید.', section('راهنمای کاربر', '<div class="actions"><a class="button primary" href="@/assets/rp-01-quick-start.pdf" download>راهنمای شروع RP-01 · PDF</a><a class="button" href="@/assets/rp-01-guide.txt" download>راهنمای شروع · TXT</a></div>') + section('منابع توسعه و رسانه', cards([
+page('downloads/', 'مرکز دانلود', 'فایل‌های عمومی ROBO PARSA را بر اساس راهنمای کاربر، مستندات توسعه و رسانه پیدا کنید.', section('راهنمای کاربر', '<div class="actions"><a class="button primary" href="@/manual/">دفترچه جامع آنلاین RP-01</a><a class="button primary" href="@/assets/rp-01-quick-start.pdf" download>راهنمای شروع RP-01 · PDF</a><a class="button" href="@/assets/rp-01-guide.txt" download>راهنمای شروع · TXT</a></div>') + section('منابع توسعه و رسانه', cards([
     ('مستندات و نمونه‌ها', link('developers/', 'مستندات فنی و نمونه‌کد آموزشی')),
     ('مدل مهندسی', 'فایل سه‌بعدی و فایل‌های شبیه‌سازی تأییدشده در دسترس نیستند.'),
     ('مرور تصویری', '<a href="@/assets/rp-01-overview.mp4" download>دانلود مرور تصویری محصول · MP4</a>'),
@@ -221,5 +221,5 @@ page('about/', 'درباره ROBO PARSA', 'ROBO PARSA روی طراحی و مه�
 page('support/', 'پشتیبانی و ارتباط با ما', 'راهنمای رفع خطاهای رایج RP-01 و مسیر گزارش مشکل وب‌سایت ROBO PARSA.', section('پرسش‌ها و مشکلات رایج', faq([learning[0], learning[1], learning[5]])) + section('راه‌های ارتباط', '<p>برای مشکل وب‌سایت، صفحه و مراحل بازتولید آن را در مخزن عمومی گزارش کنید.</p><a class="button" href="https://github.com/aminparsafar/roboparsa-website/issues">گزارش مشکل وب‌سایت در GitHub</a><p>راه تماس مستقیم پشتیبانی دستگاه در انتظار اطلاعات رسمی برند است.</p>'), schema='ContactPage')
 
 page('404.html', 'صفحه پیدا نشد', 'نشانی صفحه تغییر کرده یا در دسترس نیست.', '<div class="actions">' + link('', 'رفتن به صفحه اصلی', 'button') + link('products/rp-01/', 'مشاهده RP-01', 'button') + '</div>')
-(root / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{base}{route}</loc></url>\n' for route in routes) + '</urlset>\n')
+(root / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{base}{route}</loc></url>\n' for route in routes) + ''.join(f'  <url><loc>{base}journal/{slug}/</loc></url>\n' for slug in ['esp32-pca9685-servo-control','matlab-robot-arm-simulation','robodk-robot-arm-simulation','robot-arm-kinematics','robotic-arm-final-project']) + f'  <url><loc>{base}manual/</loc></url>\n' + '</urlset>\n')
 (root / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')
