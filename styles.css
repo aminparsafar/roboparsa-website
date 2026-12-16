@@ -19,7 +19,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.9 "B Nazanin", "BNazanin", "B Nazanin+", "Noto Naskh Arabic", Vazirmatn, Tahoma, serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.9 "B Nazanin", "B Nazanin+", "BNazanin", "Noto Naskh Arabic", Tahoma, serif; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 button { font: inherit; cursor: pointer; }
@@ -192,6 +192,12 @@ pre { overflow: auto; padding: 18px; background: var(--surface); border: 1px sol
 
 /* Homepage hero: prevent heading overflow and keep the text column independent of the product photo. */
 .hero { min-width: 0; }
-.hero-copy h1 { max-width: 14ch; }
+.hero-copy h1 { max-width: 100%; }
 @media (min-width: 761px) { .hero-copy { justify-self: stretch; } }
 @media (max-width: 760px) { .hero-copy h1 { max-width: 100%; } }
+
+/* Brand typography: B Nazanin is the preferred family throughout the site. */
+body, button, input, select, textarea { font-family: "B Nazanin", "B Nazanin+", "BNazanin", "Noto Naskh Arabic", Tahoma, serif; }
+.hero-copy h1 { max-width: 100%; white-space: normal; line-height: 1.28; overflow-wrap: normal; }
+.hero-copy .subtitle { max-width: 100%; line-height: 1.5; }
+.hero-copy .subtitle bdi { white-space: nowrap; }
