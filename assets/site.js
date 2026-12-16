@@ -84,7 +84,7 @@ if (heroGallery) {
   ];
   const positions = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%'];
   let active = 0;
-  const faDigits = value => String(value).replace(/\\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  const faDigits = value => String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
   function showHeroImage(next) {
     active = (next + titles.length) % titles.length;
     const isOriginal = active === 0;
