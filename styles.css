@@ -267,3 +267,65 @@ body, button, input, select, textarea { font-family: "B Nazanin", "B Nazanin+", 
   .hero-gallery-prev { inset-inline-start: 8px; }
   .hero-gallery-next { inset-inline-end: 8px; }
 }
+
+
+/* High-resolution product photography: show each source image independently. */
+.hero-photos {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-self: stretch;
+}
+.hero-photo-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.hero-photo-card.hero-photo-main { grid-column: 1 / -1; }
+.hero-photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  background: #fff;
+}
+.hero-photo-card:not(.hero-photo-main) img { max-height: 300px; }
+.hero-photo-card figcaption {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: .9rem;
+}
+.hero-photo-card figcaption bdi { color: var(--accent); font-weight: 800; }
+.gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: #fff;
+}
+.gallery a { display: flex; flex-direction: column; }
+.gallery a span { flex: 1; }
+@media (max-width: 760px) {
+  .hero-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-photo-card.hero-photo-main { grid-column: 1 / -1; }
+  .hero-photo-card img { max-height: none; }
+  .hero-photo-card:not(.hero-photo-main) img { max-height: none; }
+}
+@media (max-width: 490px) {
+  .hero-photos, .gallery { grid-template-columns: 1fr; }
+  .hero-photo-card.hero-photo-main { grid-column: auto; }
+}
