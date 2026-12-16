@@ -66,36 +66,34 @@ if (brandLink && location.pathname === new URL(brandLink.href).pathname && legac
 }
 
 
-// Homepage RP-01 image carousel: image 1 stays as the existing hero photo.
+// Homepage RP-01 image carousel: each slide loads its own full image file.
 const heroGallery = document.querySelector('.hero-gallery');
 if (heroGallery) {
   const frame = heroGallery.querySelector('.hero-gallery-frame');
   const mainImage = heroGallery.querySelector('.hero-gallery-main');
   const caption = heroGallery.querySelector('[data-hero-caption]');
   const counter = heroGallery.querySelector('[data-hero-counter]');
-  const titles = [
-    'نمای کامل بازو',
-    'نمای روبه‌رو',
-    'نمای جانبی',
-    'ورودی برق و درگاه USB-C',
-    'محدوده و درجات آزادی مفصل‌ها',
-    'نمای انفجاری قطعات',
-    'نقشه ابعاد دستگاه'
+  const slides = [
+    { src: './assets/rp-01-1200.webp', alt: 'نمای کامل بازوی رباتیک RP-01', title: 'نمای کامل بازو', width: 1200, height: 1200 },
+    { src: './assets/rp-01-angle.webp', alt: 'نمای زاویه‌دار بازوی رباتیک RP-01', title: 'نمای زاویه‌دار', width: 1120, height: 1400 },
+    { src: './assets/rp-01-upright.webp', alt: 'نمای ایستاده بازوی رباتیک RP-01', title: 'نمای ایستاده', width: 1050, height: 1400 },
+    { src: './assets/rp-01-electronics.webp', alt: 'برد کنترل و قطعات الکترونیکی داخل پایه', title: 'ساختار الکترونیکی', width: 600, height: 600 },
+    { src: './assets/rp-01-motion.webp', alt: 'نمودار محدوده و درجات آزادی حرکت مفصل‌ها', title: 'درجات آزادی و محدوده حرکت', width: 1254, height: 1254 },
+    { src: './assets/base.webp', alt: 'نمای نزدیک پایه بازوی رباتیک', title: 'نمای نزدیک پایه', width: 440, height: 348 },
+    { src: './assets/grip.webp', alt: 'نمای نزدیک گیره بازوی رباتیک', title: 'نمای نزدیک گیره', width: 363, height: 361 },
+    { src: './assets/wrist.webp', alt: 'نمای نزدیک مفصل مچ بازو', title: 'نمای نزدیک مچ', width: 263, height: 264 }
   ];
-  const positions = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%'];
   let active = 0;
   const faDigits = value => String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
   function showHeroImage(next) {
-    active = (next + titles.length) % titles.length;
-    const isOriginal = active === 0;
-    mainImage.hidden = !isOriginal;
-    frame.classList.toggle('is-sprite', !isOriginal);
-    if (!isOriginal) frame.style.backgroundPosition = positions[active - 1];
-    mainImage.alt = 'تصویر ۱: نمای کامل بازوی رباتیک فیروزه‌ای RP-01 با گیره زرد و پایه ROBO PARSA';
-    frame.setAttribute('role', isOriginal ? 'presentation' : 'img');
-    frame.setAttribute('aria-label', isOriginal ? '' : 'تصویر ' + faDigits(active + 1) + ': ' + titles[active]);
-    caption.textContent = titles[active];
-    counter.textContent = faDigits(active + 1) + ' / ' + faDigits(titles.length);
+    active = (next + slides.length) % slides.length;
+    const slide = slides[active];
+    mainImage.src = slide.src;
+    mainImage.alt = slide.alt;
+    mainImage.width = slide.width;
+    mainImage.height = slide.height;
+    caption.textContent = slide.title;
+    counter.textContent = faDigits(active + 1) + ' / ' + faDigits(slides.length);
   }
   heroGallery.querySelectorAll('[data-hero-step]').forEach(button => {
     button.addEventListener('click', () => showHeroImage(active + Number(button.dataset.heroStep)));
@@ -103,8 +101,7 @@ if (heroGallery) {
   showHeroImage(0);
 }
 
-
-// Touch swipe support for the homepage carousel; arrow buttons remain available.
+// Touch swipe and keyboard support for the homepage carousel.
 if (heroGallery) {
   const swipeFrame = heroGallery.querySelector('.hero-gallery-frame');
   let touchStartX = null;
